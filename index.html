@@ -119,23 +119,25 @@ dialog{border:0;border-radius:16px;padding:16px;max-width:min(92vw,900px);backgr
 dialog::backdrop{background:rgba(5,10,25,.7)}
 dialog .big{background:#fff;border-radius:10px;padding:10px;display:flex;gap:8px;justify-content:center}
 dialog .big img{max-width:100%;max-height:62vh;height:auto;flex:0 1 auto;min-width:0}
-.corr{display:grid;gap:10px}
-.cr{display:grid;grid-template-columns:9em repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
-.cr>div{padding:12px 14px;border-left:1px solid var(--line)}
-.cr>div:first-child{border-left:0;background:var(--soft)}
-.cr>div.on{background:color-mix(in srgb,var(--acc) 8%,var(--panel))}
-.cr .mg b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:22px;line-height:1.1}
+.corrwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.corr{display:grid;min-width:880px;background:var(--panel)}
+.cr{display:grid;grid-template-columns:15fr 21fr 32fr 32fr;border-top:1px solid var(--line)}
+.cr>div{padding:6px 8px;border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:4px}
+.cr>div:first-child{border-left:0}
+.cr>div.on{background:color-mix(in srgb,var(--acc) 10%,var(--panel))}
+.cr .mg{flex-direction:row!important;align-items:center;justify-content:space-between!important;background:var(--soft)}
+.cr .mg b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:21px;line-height:1.05}
 .cr .mg small{color:var(--mute);font-size:13px}
-.cr.hd{border:0;background:transparent}
-.cr.hd>div{border:0;background:transparent;padding:0 14px;font-size:14px;font-weight:600;color:var(--mute)}
-.cr.hd>div.on{color:var(--acc)}
-.ci{display:block;width:100%;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px;margin:0 0 8px;cursor:zoom-in}
+.cr>div:first-child{position:sticky;left:0;z-index:1}
+.cr.hd>div:first-child{background:var(--band)}
+.cr.hd{border-top:0;background:var(--band);color:#fff}
+.cr.hd>div{border-left-color:rgba(255,255,255,.25);padding:10px 8px;font-weight:700;font-family:"Barlow Condensed",sans-serif;font-size:19px;background:transparent}
+.cr.hd>div.on{background:var(--acc)}
+.ci{display:block;width:100%;background:#fff;border:0;border-radius:6px;padding:2px;cursor:zoom-in}
 .ci img{display:block;width:100%;height:auto}
-.cr .mg .ci{width:64px;margin:6px 0 0;padding:2px}
-.it{display:block;line-height:1.3;margin:0 0 8px}.it:last-child{margin:0}
-.it small{display:block;color:var(--mute);font-size:13px}
-.tag{font-size:11px;font-weight:700;border-radius:4px;padding:1px 5px;margin-left:6px;background:var(--band);color:#fff;vertical-align:2px;white-space:nowrap}
-@media(max-width:760px){.cr{grid-template-columns:minmax(0,1fr)}.cr>div{border-left:0;border-top:1px solid var(--line)}.cr>div:first-child{border-top:0}.cr.hd{display:none}.cr>div[data-l]::before{content:attr(data-l);display:block;font-size:12px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}}
+.cr .mg .ci{width:56px;flex:none}
+.tags{display:flex;gap:4px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:700;border-radius:4px;padding:1px 5px;background:var(--band);color:#fff;white-space:nowrap}
 .bar{display:none}
 @media(max-width:860px){.sess{grid-template-columns:minmax(0,1fr)}.side{position:static;order:2}.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.ex,.ex.cardio{grid-template-columns:minmax(0,1fr);grid-template-areas:"pic" "txt" "sets" "in"}.pic{width:100%;height:96px}.gymmode .pic{width:100%;height:150px}.sets{justify-content:flex-start}.wk div{grid-template-columns:5.5em minmax(0,1fr)}.moves{grid-template-columns:minmax(0,1fr)}.dayc{grid-template-columns:minmax(0,1fr) auto}.dayc dl{grid-column:1/-1;grid-row:2}.dayc dl{grid-template-columns:minmax(0,1fr)}.dayc dt{padding-top:6px}.bar.on{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--band);color:#fff;padding:10px 16px;align-items:center;justify-content:space-between;gap:12px}.bar b{font:700 30px "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}table{font-size:13px}}
@@ -271,11 +273,11 @@ dialog .big img{max-width:100%;max-height:62vh;height:auto;flex:0 1 auto;min-wid
   <section class="view" id="v-tq" hidden>
     <h2>Tương quan bài tập</h2>
     <p class="note" id="tqSub" style="margin:4px 0 14px"></p>
-    <div class="corr" id="corr"></div>
+    <div class="corrwrap"><div class="corr" id="corr"></div></div>
     <ul class="rules note" style="margin-top:14px">
       <li>Cùng hàng = cùng nhóm cơ. Hết máy, đi xa hay không có tạ thì lấy bài cùng hàng ở cột khác.</li>
       <li>Chuyển từ máy sang dây hoặc trọng lượng cơ thể: giữ số set, tăng reps lên 12–20 vì tải nhẹ hơn; vẫn để lại 1–3 reps dự trữ ở set cuối.</li>
-      <li>Nhãn <span class="tag" style="margin:0">Gym Board</span> là bài làm được với bộ dây của bạn.</li>
+      <li>Nhãn <span class="tag">Gym Board</span> là bài làm được với bộ dây của bạn. Bảng rộng: trên điện thoại vuốt ngang để xem. Bấm vào ảnh để xem to.</li>
     </ul>
   </section>
 </main>
@@ -420,8 +422,8 @@ const TQ={"r0c0": "data:image/webp;base64,UklGRiIGAABXRUJQVlA4IBYGAADQGQCdASpIAE
 const renderCorr=()=>{
  const col={gym:0,board:1,none:2}[S.m];
  const H=['Phòng gym · máy','Tại nhà · tạ đơn / dây','Không dụng cụ'];
- const it=a=>a.map(([v,e,b])=>`<span class="it">${v}${b?'<span class="tag">Gym Board</span>':''}<small>${e}</small></span>`).join('');
- $('corr').innerHTML=`<div class="cr hd"><div>Nhóm cơ</div>${H.map((h,i)=>`<div class="${i===col?'on':''}">${h}</div>`).join('')}</div>`+CORR.map((r,ri)=>`<div class="cr"><div class="mg"><b>${r[0]}</b><small>${r[1]}</small><button class="ci" data-ci="${TQ['r'+ri+'c0']}" data-cap="${r[0]}"><img src="${TQ['r'+ri+'c0']}" alt="${r[0]}" loading="lazy"></button></div>${[r[2],r[3],r[4]].map((c,i)=>`<div data-l="${H[i]}" class="${i===col?'on':''}"><button class="ci" data-ci="${TQ['r'+ri+'c'+(i+1)]}" data-cap="${r[0]} · ${H[i]}"><img src="${TQ['r'+ri+'c'+(i+1)]}" alt="${c.map(x=>x[0]).join(', ')}" loading="lazy"></button>${it(c)}</div>`).join('')}</div>`).join('');
+ const it=a=>{const b=a.filter(x=>x[2]);return b.length?`<div class="tags">${b.map(x=>`<span class="tag">Gym Board: ${x[1]}</span>`).join('')}</div>`:''};
+ $('corr').innerHTML=`<div class="cr hd"><div>Nhóm cơ</div>${H.map((h,i)=>`<div class="${i===col?'on':''}">${h}</div>`).join('')}</div>`+CORR.map((r,ri)=>`<div class="cr"><div class="mg"><span><b>${r[0]}</b><small>${r[1]}</small></span><button class="ci" data-ci="${TQ['r'+ri+'c0']}" data-cap="${r[0]}"><img src="${TQ['r'+ri+'c0']}" alt="${r[0]}" loading="lazy"></button></div>${[r[2],r[3],r[4]].map((c,i)=>`<div data-l="${H[i]}" class="${i===col?'on':''}"><button class="ci" data-ci="${TQ['r'+ri+'c'+(i+1)]}" data-cap="${r[0]} · ${H[i]}"><img src="${TQ['r'+ri+'c'+(i+1)]}" alt="${c.map(x=>x[0]).join(', ')}" loading="lazy"></button>${it(c)}</div>`).join('')}</div>`).join('');
  $('tqSub').textContent=`Mỗi nhóm cơ có bài tương đương ở 3 nơi tập. Cột tô màu là chế độ đang chọn (${H[col]}); đổi chế độ ở góc trên.`;
 };
 const renderTop=()=>{
